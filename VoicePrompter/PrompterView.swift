@@ -41,16 +41,6 @@ struct PrompterView: View {
             ZStack {
                 Color.black.ignoresSafeArea()
 
-                #if os(iOS)
-                if isCameraEnabled {
-                    CameraPreviewView(session: camera.session)
-                        .ignoresSafeArea()
-                    Color.black
-                        .opacity(settings.cameraOverlayDim)
-                        .ignoresSafeArea()
-                }
-                #endif
-
                 // Subtle reading guide band positioned near the top third
                 VStack(spacing: 0) {
                     Spacer()
@@ -92,7 +82,7 @@ struct PrompterView: View {
                                 Color.clear
                                     .frame(height: geo.size.height * 0.72)
                             }
-                            .frame(maxWidth: maxContentWidth ?? .infinity, alignment: .leading)
+                            .frame(maxWidth: maxContentWidth ?? geo.size.width, alignment: .leading)
                             .padding(.horizontal, isLandscape ? 24 : settings.horizontalPadding)
                             Spacer(minLength: 0)
                         }
@@ -156,6 +146,22 @@ struct PrompterView: View {
                     }
                     bottomControlBar(isLandscape: isLandscape)
                 }
+                .frame(width: geo.size.width, height: geo.size.height)
+            }
+            .frame(width: geo.size.width, height: geo.size.height)
+            .background {
+                #if os(iOS)
+                if isCameraEnabled {
+                    ZStack {
+                        CameraPreviewView(session: camera.session)
+                            .frame(width: geo.size.width, height: geo.size.height)
+                            .clipped()
+                        Color.black
+                            .opacity(settings.cameraOverlayDim)
+                    }
+                    .ignoresSafeArea()
+                }
+                #endif
             }
         }
         .preferredColorScheme(.dark)
@@ -416,7 +422,7 @@ struct PrompterView: View {
     }
 
     private func bottomControlBar(isLandscape: Bool) -> some View {
-        HStack(spacing: isLandscape ? 28 : 20) {
+        HStack(spacing: isLandscape ? 24 : (isCameraEnabled ? 8 : 16)) {
             // Reset
             Button {
                 resetToStart()
@@ -428,7 +434,7 @@ struct PrompterView: View {
                         .font(.caption2)
                 }
                 .foregroundStyle(.white.opacity(0.88))
-                .frame(width: 56, height: isLandscape ? 44 : 52)
+                .frame(minWidth: 44, maxWidth: 56, minHeight: isLandscape ? 44 : 52)
             }
 
             // Fallback auto-scroll
@@ -442,7 +448,7 @@ struct PrompterView: View {
                         .font(.caption2)
                 }
                 .foregroundStyle(isFallbackScrolling ? Color.amberHighlight : .white.opacity(0.88))
-                .frame(width: 56, height: isLandscape ? 44 : 52)
+                .frame(minWidth: 44, maxWidth: 56, minHeight: isLandscape ? 44 : 52)
             }
 
             // Primary Voice Follow Mic button
@@ -453,14 +459,14 @@ struct PrompterView: View {
                     if tracker.isListening {
                         Circle()
                             .stroke(Color.amberHighlight.opacity(0.45), lineWidth: 3)
-                            .frame(width: (isLandscape ? 54 : 68) + CGFloat(tracker.audioLevel) * 16, height: (isLandscape ? 54 : 68) + CGFloat(tracker.audioLevel) * 16)
+                            .frame(width: (isLandscape ? 54 : 64) + CGFloat(tracker.audioLevel) * 14, height: (isLandscape ? 54 : 64) + CGFloat(tracker.audioLevel) * 14)
                             .animation(.easeOut(duration: 0.08), value: tracker.audioLevel)
                     }
                     Circle()
                         .fill(tracker.isListening ? Color.amberHighlight : Color.white)
-                        .frame(width: isLandscape ? 52 : 64, height: isLandscape ? 52 : 64)
+                        .frame(width: isLandscape ? 52 : 60, height: isLandscape ? 52 : 60)
                     Image(systemName: tracker.isListening ? "mic.fill" : "mic")
-                        .font(.system(size: isLandscape ? 22 : 26, weight: .bold))
+                        .font(.system(size: isLandscape ? 22 : 24, weight: .bold))
                         .foregroundStyle(.black)
                 }
             }
@@ -474,15 +480,15 @@ struct PrompterView: View {
                     ZStack {
                         Circle()
                             .stroke(Color.white.opacity(0.85), lineWidth: 2.5)
-                            .frame(width: isLandscape ? 48 : 56, height: isLandscape ? 48 : 56)
+                            .frame(width: isLandscape ? 48 : 54, height: isLandscape ? 48 : 54)
                         if camera.isRecording {
                             RoundedRectangle(cornerRadius: 6)
                                 .fill(Color.red)
-                                .frame(width: 22, height: 22)
+                                .frame(width: 20, height: 20)
                         } else {
                             Circle()
                                 .fill(Color.red)
-                                .frame(width: isLandscape ? 36 : 42, height: isLandscape ? 36 : 42)
+                                .frame(width: isLandscape ? 36 : 40, height: isLandscape ? 36 : 40)
                         }
                     }
                 }
@@ -500,7 +506,7 @@ struct PrompterView: View {
                         .font(.caption2)
                 }
                 .foregroundStyle(settings.showCueLines ? .cyan : .white.opacity(0.5))
-                .frame(width: 56, height: isLandscape ? 44 : 52)
+                .frame(minWidth: 44, maxWidth: 56, minHeight: isLandscape ? 44 : 52)
             }
 
             // Settings
@@ -514,7 +520,7 @@ struct PrompterView: View {
                         .font(.caption2)
                 }
                 .foregroundStyle(.white.opacity(0.88))
-                .frame(width: 56, height: isLandscape ? 44 : 52)
+                .frame(minWidth: 44, maxWidth: 56, minHeight: isLandscape ? 44 : 52)
             }
         }
         .padding(.horizontal, 12)
