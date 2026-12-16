@@ -39,7 +39,9 @@ struct PrompterView: View {
             let maxContentWidth: CGFloat? = isLandscape ? min(geo.size.width - 48, 760) : nil
 
             ZStack {
-                Color.black.ignoresSafeArea()
+                if !isCameraEnabled {
+                    Color.black.ignoresSafeArea()
+                }
 
                 // Subtle reading guide band positioned near the top third
                 VStack(spacing: 0) {
