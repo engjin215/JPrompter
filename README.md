@@ -1,4 +1,4 @@
-# VoicePrompter
+# JPrompter
 
 A native SwiftUI voice-following teleprompter for **iPhone, iPad, and macOS**, built with Apple `Speech` and `AVFoundation`.
 
@@ -19,8 +19,8 @@ A native SwiftUI voice-following teleprompter for **iPhone, iPad, and macOS**, b
 ## Getting Started
 
 1. Open `VoicePrompter.xcodeproj` in Xcode.
-2. Select the **`VoicePrompter`** target → **Signing & Capabilities** → choose your **Team**.
-3. Select your iPhone / iPad (or **`VoicePrompterMac`** scheme for macOS preview) and press **`⌘R`**.
+2. Select the **`JPrompter`** target → **Signing & Capabilities** → choose your **Team**.
+3. Select your iPhone / iPad (or **`JPrompterMac`** scheme for macOS preview) and press **`⌘R`**.
 4. Grant Microphone, Speech Recognition, and (if using camera mode) Camera & Photos permissions when prompted.
 
 ## License

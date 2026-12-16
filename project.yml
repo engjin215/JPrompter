@@ -1,4 +1,4 @@
-name: VoicePrompter
+name: JPrompter
 options:
   bundleIdPrefix: com.engjin
   deploymentTarget:
@@ -9,7 +9,7 @@ settings:
     SWIFT_VERSION: "5.9"
     CODE_SIGN_STYLE: Automatic
 targets:
-  VoicePrompter:
+  JPrompter:
     type: application
     platform: iOS
     sources:
@@ -17,13 +17,13 @@ targets:
     info:
       path: VoicePrompter/Info.plist
       properties:
-        CFBundleDisplayName: VoicePrompter
+        CFBundleDisplayName: JPrompter
         CFBundleShortVersionString: "1.0"
         CFBundleVersion: "1"
-        NSMicrophoneUsageDescription: "VoicePrompter uses the microphone to listen to your speech and automatically scroll your script."
-        NSSpeechRecognitionUsageDescription: "VoicePrompter uses speech recognition to follow your spoken words in real time."
-        NSCameraUsageDescription: "VoicePrompter uses the front camera when you enable video recording mode."
-        NSPhotoLibraryAddUsageDescription: "VoicePrompter saves your recorded videos to the Photos library."
+        NSMicrophoneUsageDescription: "JPrompter uses the microphone to listen to your speech and automatically scroll your script."
+        NSSpeechRecognitionUsageDescription: "JPrompter uses speech recognition to follow your spoken words in real time."
+        NSCameraUsageDescription: "JPrompter uses the front camera when you enable video recording mode."
+        NSPhotoLibraryAddUsageDescription: "JPrompter saves your recorded videos to the Photos library."
         UILaunchScreen:
           UIColorName: ""
         UISupportedInterfaceOrientations:
@@ -33,13 +33,13 @@ targets:
         UIRequiresFullScreen: false
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.engjin.VoicePrompter
+        PRODUCT_BUNDLE_IDENTIFIER: com.engjin.JPrompter
         TARGETED_DEVICE_FAMILY: "1,2"
         SUPPORTS_MACCATALYST: NO
         INFOPLIST_FILE: VoicePrompter/Info.plist
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
 
-  VoicePrompterMac:
+  JPrompterMac:
     type: application
     platform: macOS
     sources:
@@ -49,16 +49,14 @@ targets:
     info:
       path: VoicePrompterMac-Info.plist
       properties:
-        CFBundleDisplayName: VoicePrompter
+        CFBundleDisplayName: JPrompter
         CFBundleShortVersionString: "1.0"
         CFBundleVersion: "1"
-        NSMicrophoneUsageDescription: "VoicePrompter uses the microphone to listen to your speech and automatically scroll your script."
-        NSSpeechRecognitionUsageDescription: "VoicePrompter uses speech recognition to follow your spoken words in real time."
-        NSCameraUsageDescription: "VoicePrompter uses the front camera when you enable video recording mode."
-        NSPhotoLibraryAddUsageDescription: "VoicePrompter saves your recorded videos to the Photos library."
+        NSMicrophoneUsageDescription: "JPrompter uses the microphone to listen to your speech and automatically scroll your script."
+        NSSpeechRecognitionUsageDescription: "JPrompter uses speech recognition to follow your spoken words in real time."
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.engjin.VoicePrompterMac
+        PRODUCT_BUNDLE_IDENTIFIER: com.engjin.JPrompterMac
         INFOPLIST_FILE: VoicePrompterMac-Info.plist
         CODE_SIGN_ENTITLEMENTS: VoicePrompterMac.entitlements
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon

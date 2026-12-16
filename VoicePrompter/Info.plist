@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>VoicePrompter</string>
+	<string>JPrompter</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -21,13 +21,13 @@
 	<key>CFBundleVersion</key>
 	<string>1</string>
 	<key>NSCameraUsageDescription</key>
-	<string>VoicePrompter uses the front camera when you enable video recording mode.</string>
+	<string>JPrompter uses the front camera when you enable video recording mode.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>VoicePrompter uses the microphone to listen to your speech and automatically scroll your script.</string>
+	<string>JPrompter uses the microphone to listen to your speech and automatically scroll your script.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
-	<string>VoicePrompter saves your recorded videos to the Photos library.</string>
+	<string>JPrompter saves your recorded videos to the Photos library.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
-	<string>VoicePrompter uses speech recognition to follow your spoken words in real time.</string>
+	<string>JPrompter uses speech recognition to follow your spoken words in real time.</string>
 	<key>UILaunchScreen</key>
 	<dict>
 		<key>UIColorName</key>

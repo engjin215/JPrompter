@@ -113,7 +113,7 @@ struct ContentView: View {
                     .padding(.vertical, 2)
                 }
             }
-            .navigationTitle("VoicePrompter")
+            .navigationTitle("JPrompter")
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {
                     Button {
@@ -363,7 +363,7 @@ enum ScriptLibraryStore {
 
                 [CUE] NOTE: Tap the mic button below and read aloud to test real-time voice scrolling.
 
-                Hello everyone, welcome to this quick demo of VoicePrompter. As I speak naturally, the highlighted word moves forward automatically and keeps my place near the top of the screen.
+                Hello everyone, welcome to this quick demo of JPrompter. As I speak naturally, the highlighted word moves forward automatically and keeps my place near the top of the screen.
 
                 ## Key Highlights
 
