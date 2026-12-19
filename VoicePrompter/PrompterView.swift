@@ -234,6 +234,23 @@ struct PrompterView: View {
 
                 #if os(macOS)
                 Button {
+                    openNotchMode()
+                } label: {
+                    HStack(spacing: 4) {
+                        Image(systemName: "capsule.tophalf.filled")
+                            .font(.caption.weight(.semibold))
+                        Text("灵动岛")
+                            .font(.caption2.weight(.semibold))
+                    }
+                    .foregroundStyle(.black)
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 6)
+                    .background(Color.amberHighlight, in: Capsule())
+                }
+                .buttonStyle(.plain)
+                .help("Open floating teleprompter under Mac camera notch")
+
+                Button {
                     toggleMacOrientation(currentlyLandscape: isLandscape)
                 } label: {
                     HStack(spacing: 4) {
@@ -299,6 +316,17 @@ struct PrompterView: View {
     }
 
     #if os(macOS)
+    private func openNotchMode() {
+        tracker.stop()
+        stopFallbackScroll()
+        NotchPrompterController.shared.show(
+            title: title,
+            rawScript: rawScript,
+            settings: $settings,
+            onClose: {}
+        )
+    }
+
     private func toggleMacOrientation(currentlyLandscape: Bool) {
         guard let window = NSApp.keyWindow ?? NSApp.windows.first else { return }
         let targetSize = currentlyLandscape ? NSSize(width: 410, height: 820) : NSSize(width: 860, height: 430)

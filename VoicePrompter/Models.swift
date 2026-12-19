@@ -51,6 +51,9 @@ struct PrompterSettings: Codable, Equatable {
     var keepAwake: Bool = true
     var autoHighlightWords: Bool = true
     var cameraOverlayDim: Double = 0.48
+    var notchWidth: Double = 520
+    var notchFontSize: Double = 22
+    var notchHideFromScreenShare: Bool = true
 }
 
 enum ScriptParser {
