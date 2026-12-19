@@ -597,6 +597,10 @@ struct PrompterView: View {
     }
 
     private func toggleCamera() {
+        #if os(macOS)
+        openNotchMode()
+        return
+        #else
         let wasListening = tracker.isListening
         if isCameraEnabled {
             if wasListening {
@@ -622,6 +626,7 @@ struct PrompterView: View {
                 }
             }
         }
+        #endif
     }
 
     private func toggleRecording() {
