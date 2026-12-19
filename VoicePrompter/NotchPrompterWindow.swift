@@ -108,6 +108,7 @@ private struct NotchOverlayView: View {
     var onClose: () -> Void
 
     @StateObject private var tracker = SpeechTracker()
+    @StateObject private var macCamera = MacCameraRecorder()
     @State private var lines: [ScriptLine] = []
     @State private var trackableTokens: [ScriptToken] = []
     @State private var currentTrackIndex: Int = 0
@@ -135,22 +136,32 @@ private struct NotchOverlayView: View {
             VStack(spacing: 0) {
                 // Space reserved flush against the MacBook camera notch
                 HStack(spacing: 8) {
-                    // Left ear: mic live status dot + word counter
+                    // Left ear: mic live status dot + recording timer / word counter
                     HStack(spacing: 5) {
                         Circle()
-                            .fill(tracker.isListening ? Color.green : Color.white.opacity(0.35))
+                            .fill(macCamera.isRecording ? Color.red : (tracker.isListening ? Color.green : Color.white.opacity(0.35)))
                             .frame(width: 7, height: 7)
-                        Text("\(currentTrackIndex + (trackableTokens.isEmpty ? 0 : 1))/\(trackableTokens.count)")
-                            .font(.system(size: 10, weight: .semibold).monospacedDigit())
-                            .foregroundStyle(.white.opacity(0.65))
+                        if macCamera.isRecording {
+                            Text(MacCameraRecorder.formatDuration(macCamera.recordingDuration))
+                                .font(.system(size: 10, weight: .bold).monospacedDigit())
+                                .foregroundStyle(Color.red)
+                        } else if let countdown = macCamera.countdownRemaining {
+                            Text("REC in \(countdown)...")
+                                .font(.system(size: 10, weight: .bold).monospacedDigit())
+                                .foregroundStyle(Color.amberHighlight)
+                        } else {
+                            Text("\(currentTrackIndex + (trackableTokens.isEmpty ? 0 : 1))/\(trackableTokens.count)")
+                                .font(.system(size: 10, weight: .semibold).monospacedDigit())
+                                .foregroundStyle(.white.opacity(0.65))
+                        }
                     }
                     .padding(.leading, 14)
 
                     Spacer()
 
-                    // Right ear: quick hover/always-accessible exit button
-                    if isHovering {
-                        HStack(spacing: 6) {
+                    // Right ear: quick hover controls + always-accessible record button
+                    HStack(spacing: 6) {
+                        if isHovering {
                             Button {
                                 settings.notchHideFromScreenShare.toggle()
                                 NotchPrompterController.shared.updateSharingType(
@@ -217,8 +228,39 @@ private struct NotchOverlayView: View {
                             }
                             .buttonStyle(.plain)
                             .help(tracker.isListening ? "Pause mic" : "Resume mic")
+                        }
 
+                        // Always-accessible One-Click Record / Stop button
+                        Button {
+                            toggleNotchRecording()
+                        } label: {
+                            HStack(spacing: 3) {
+                                if macCamera.isRecording {
+                                    RoundedRectangle(cornerRadius: 2)
+                                        .fill(Color.red)
+                                        .frame(width: 7, height: 7)
+                                    Text("STOP")
+                                        .font(.system(size: 9, weight: .bold))
+                                        .foregroundStyle(.white)
+                                } else {
+                                    Circle()
+                                        .fill(Color.red)
+                                        .frame(width: 7, height: 7)
+                                    Text(macCamera.countdownRemaining != nil ? "..." : "REC")
+                                        .font(.system(size: 9, weight: .bold))
+                                        .foregroundStyle(.white.opacity(0.9))
+                                }
+                            }
+                            .padding(.horizontal, 6)
+                            .padding(.vertical, 2)
+                            .background(macCamera.isRecording ? Color.red.opacity(0.35) : Color.white.opacity(0.12), in: Capsule())
+                        }
+                        .buttonStyle(.plain)
+                        .help(macCamera.isRecording ? "Stop recording and save to Movies/JPrompter" : "Start camera recording (3s countdown)")
+
+                        if isHovering {
                             Button {
+                                macCamera.stopAll()
                                 tracker.stop()
                                 onClose()
                             } label: {
@@ -229,13 +271,8 @@ private struct NotchOverlayView: View {
                             .buttonStyle(.plain)
                             .help("Close notch mode")
                         }
-                        .padding(.trailing, 14)
-                    } else {
-                        Text(tracker.isListening ? "LIVE" : "PAUSED")
-                            .font(.system(size: 9, weight: .bold))
-                            .foregroundStyle(tracker.isListening ? Color.green.opacity(0.9) : .white.opacity(0.45))
-                            .padding(.trailing, 14)
                     }
+                    .padding(.trailing, 14)
                 }
                 .frame(height: max(22, notchTopPadding))
 
@@ -290,6 +327,34 @@ private struct NotchOverlayView: View {
                 .padding(.bottom, 6)
             }
 
+            // Toast / Error pill inside bottom edge of notch overlay
+            if let toast = macCamera.toastMessage {
+                Button {
+                    macCamera.revealLastRecording()
+                } label: {
+                    HStack(spacing: 4) {
+                        Image(systemName: "checkmark.circle.fill")
+                        Text("\(toast) · Show")
+                    }
+                    .font(.system(size: 10, weight: .semibold))
+                    .foregroundStyle(.black)
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 4)
+                    .background(Color.green, in: Capsule())
+                }
+                .buttonStyle(.plain)
+                .padding(.bottom, 12)
+            } else if let error = macCamera.errorMessage {
+                Text(error)
+                    .font(.system(size: 10, weight: .semibold))
+                    .foregroundStyle(.white)
+                    .lineLimit(1)
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 4)
+                    .background(Color.red.opacity(0.85), in: Capsule())
+                    .padding(.bottom, 12)
+            }
+
             // Thin amber progress bar along bottom edge
             GeometryReader { barGeo in
                 ZStack(alignment: .leading) {
@@ -338,10 +403,31 @@ private struct NotchOverlayView: View {
                     currentTrackIndex = matched
                 }
             }
+            macCamera.onAudioSampleBuffer = { sampleBuffer in
+                tracker.appendExternalSampleBuffer(sampleBuffer)
+            }
             tracker.requestPermissionsAndStart(localeIdentifier: settings.localeIdentifier, externalAudio: false)
         }
         .onDisappear {
+            macCamera.stopAll()
             tracker.stop()
+        }
+    }
+
+    private func toggleNotchRecording() {
+        if macCamera.isRecording || macCamera.countdownRemaining != nil {
+            macCamera.stopAll()
+            tracker.stop()
+            tracker.requestPermissionsAndStart(localeIdentifier: settings.localeIdentifier, externalAudio: false)
+        } else {
+            tracker.stop()
+            macCamera.startSessionAndRecord { ok in
+                if ok {
+                    tracker.requestPermissionsAndStart(localeIdentifier: settings.localeIdentifier, externalAudio: true)
+                } else {
+                    tracker.requestPermissionsAndStart(localeIdentifier: settings.localeIdentifier, externalAudio: false)
+                }
+            }
         }
     }
 
@@ -349,7 +435,10 @@ private struct NotchOverlayView: View {
         if tracker.isListening {
             tracker.stop()
         } else {
-            tracker.requestPermissionsAndStart(localeIdentifier: settings.localeIdentifier, externalAudio: false)
+            tracker.requestPermissionsAndStart(
+                localeIdentifier: settings.localeIdentifier,
+                externalAudio: macCamera.isSessionRunning
+            )
         }
     }
 }

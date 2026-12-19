@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		013616EAF00FFF5ED4B007E0 /* PrompterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96F466DAA81FB79025594861 /* PrompterView.swift */; };
 		0DD26B42047F7C375974BA7F /* SpeechTracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97AE859B8ABEA355419632DA /* SpeechTracker.swift */; };
+		1CE28E5134AF05C2DE850C50 /* MacCameraRecorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46332F57C5AD347FE9B49861 /* MacCameraRecorder.swift */; };
 		27DAE5F6A40A3CCBAD196E01 /* CameraRecorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37AE42D1F769DD00A85BE6CF /* CameraRecorder.swift */; };
 		31CBA28FD62952475295BE65 /* VoicePrompterApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50AB25A61A0EDFFE09B61B77 /* VoicePrompterApp.swift */; };
 		347621BECC57E384CDD468CF /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E739618A937B57C6A5667EC /* Models.swift */; };
@@ -19,6 +20,7 @@
 		7F0B01ACD4FCAD7FA3FCD2A5 /* PrompterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96F466DAA81FB79025594861 /* PrompterView.swift */; };
 		87A2705DE89926AF160D24AD /* WordAligner.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF0E6D4AC312DD3CDFA45BE5 /* WordAligner.swift */; };
 		919D9FB7FE3AA9DDDAB13A2D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3EF37E2AFA8C4C0A517E7711 /* Assets.xcassets */; };
+		93AF752ABAC99D218C3A6EEB /* MacCameraRecorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46332F57C5AD347FE9B49861 /* MacCameraRecorder.swift */; };
 		95870F2BBDECD8C228B910DE /* SpeechTracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97AE859B8ABEA355419632DA /* SpeechTracker.swift */; };
 		9795CBC704D7426F5CDFDD3D /* WordAligner.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF0E6D4AC312DD3CDFA45BE5 /* WordAligner.swift */; };
 		D6F5D94A0EDABF7501EFDDD2 /* VoicePrompterApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50AB25A61A0EDFFE09B61B77 /* VoicePrompterApp.swift */; };
@@ -32,6 +34,7 @@
 		37AE42D1F769DD00A85BE6CF /* CameraRecorder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraRecorder.swift; sourceTree = "<group>"; };
 		392ECEF2794616146BB349F2 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		3EF37E2AFA8C4C0A517E7711 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		46332F57C5AD347FE9B49861 /* MacCameraRecorder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacCameraRecorder.swift; sourceTree = "<group>"; };
 		50AB25A61A0EDFFE09B61B77 /* VoicePrompterApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoicePrompterApp.swift; sourceTree = "<group>"; };
 		75DDBDBA637B77B8A7F96439 /* JPrompterMac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = JPrompterMac.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		96F466DAA81FB79025594861 /* PrompterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrompterView.swift; sourceTree = "<group>"; };
@@ -50,6 +53,7 @@
 				37AE42D1F769DD00A85BE6CF /* CameraRecorder.swift */,
 				E5EF3BC0017A3872E780F97F /* ContentView.swift */,
 				392ECEF2794616146BB349F2 /* Info.plist */,
+				46332F57C5AD347FE9B49861 /* MacCameraRecorder.swift */,
 				1E739618A937B57C6A5667EC /* Models.swift */,
 				ABDEC5FCD69E5A4C39E0E61D /* NotchPrompterWindow.swift */,
 				96F466DAA81FB79025594861 /* PrompterView.swift */,
@@ -179,6 +183,7 @@
 			files = (
 				3583CEC5ECA8F5FA44AB2086 /* CameraRecorder.swift in Sources */,
 				719FBB02F53A0A4FE2BF8ABC /* ContentView.swift in Sources */,
+				93AF752ABAC99D218C3A6EEB /* MacCameraRecorder.swift in Sources */,
 				5A290E046A8EEA4FF15B60E1 /* Models.swift in Sources */,
 				E34E593C30C3E8F6C3901B78 /* NotchPrompterWindow.swift in Sources */,
 				7F0B01ACD4FCAD7FA3FCD2A5 /* PrompterView.swift in Sources */,
@@ -194,6 +199,7 @@
 			files = (
 				27DAE5F6A40A3CCBAD196E01 /* CameraRecorder.swift in Sources */,
 				F23B087738D88642D9EBF645 /* ContentView.swift in Sources */,
+				1CE28E5134AF05C2DE850C50 /* MacCameraRecorder.swift in Sources */,
 				347621BECC57E384CDD468CF /* Models.swift in Sources */,
 				FF76747CDA0D8CE0F0E7DC86 /* NotchPrompterWindow.swift in Sources */,
 				013616EAF00FFF5ED4B007E0 /* PrompterView.swift in Sources */,

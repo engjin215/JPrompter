@@ -25,6 +25,7 @@ final class SpeechTracker: ObservableObject {
     private var usingExternalAudio: Bool = false
     private var isTapInstalled: Bool = false
     private var isRestarting: Bool = false
+    private var configObserver: NSObjectProtocol?
     private let requestLock = NSLock()
     private var threadSafeRequest: SFSpeechAudioBufferRecognitionRequest?
 
@@ -126,6 +127,11 @@ final class SpeechTracker: ObservableObject {
         usingExternalAudio = false
         audioLevel = 0.0
         statusMessage = nil
+
+        if let configObserver {
+            NotificationCenter.default.removeObserver(configObserver)
+            self.configObserver = nil
+        }
     }
 
     func updateLocale(_ localeIdentifier: String) {
@@ -190,6 +196,27 @@ final class SpeechTracker: ObservableObject {
             permissionError = "Microphone engine failed: \(error.localizedDescription)"
             stop()
             return
+        }
+
+        if configObserver == nil {
+            configObserver = NotificationCenter.default.addObserver(
+                forName: .AVAudioEngineConfigurationChange,
+                object: audioEngine,
+                queue: .main
+            ) { [weak self] _ in
+                Task { @MainActor [weak self] in
+                    guard let self, self.wantsListening, !self.usingExternalAudio else { return }
+                    self.statusMessage = "Audio route changed — reconnecting..."
+                    if self.audioEngine.isRunning {
+                        self.audioEngine.stop()
+                    }
+                    if self.isTapInstalled {
+                        self.audioEngine.inputNode.removeTap(onBus: 0)
+                        self.isTapInstalled = false
+                    }
+                    self.startAudioEngineIfNeeded()
+                }
+            }
         }
 
         rotateRecognitionOnly()

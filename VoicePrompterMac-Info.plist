@@ -20,6 +20,8 @@
 	<string>1.0</string>
 	<key>CFBundleVersion</key>
 	<string>1</string>
+	<key>NSCameraUsageDescription</key>
+	<string>JPrompter uses the camera to record video while you present from the notch teleprompter.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>JPrompter uses the microphone to listen to your speech and automatically scroll your script.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>

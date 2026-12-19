@@ -54,6 +54,7 @@ targets:
         CFBundleVersion: "1"
         NSMicrophoneUsageDescription: "JPrompter uses the microphone to listen to your speech and automatically scroll your script."
         NSSpeechRecognitionUsageDescription: "JPrompter uses speech recognition to follow your spoken words in real time."
+        NSCameraUsageDescription: "JPrompter uses the camera to record video while you present from the notch teleprompter."
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.engjin.JPrompterMac
