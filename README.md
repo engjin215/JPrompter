@@ -15,8 +15,8 @@ A native SwiftUI voice-following teleprompter for **iPhone, iPad, and macOS**, b
 
 ## Download (GitHub Releases)
 
-- **macOS (`JPrompterMac-1.0.dmg`)**: Download from [Releases](https://github.com/engjin215/VoicePrompter/releases), drag **JPrompter** into **Applications**, and open. *(On first launch, if macOS warns about an unidentified developer, go to **System Settings → Privacy & Security → Open Anyway**.)*
-- **iPhone / iPad (`JPrompter-1.0-unsigned.ipa`)**: Download from [Releases](https://github.com/engjin215/VoicePrompter/releases) and sideload via **AltStore**, **SideStore**, or **Sideloadly** using your own Apple ID (or build directly with Xcode below).
+- **macOS (`JPrompterMac-1.0.dmg`)**: Download from [Releases](https://github.com/engjin215/JPrompter/releases), drag **JPrompter** into **Applications**, and open. *(On first launch, if macOS warns about an unidentified developer, go to **System Settings → Privacy & Security → Open Anyway**.)*
+- **iPhone / iPad (`JPrompter-1.0-unsigned.ipa`)**: Download from [Releases](https://github.com/engjin215/JPrompter/releases) and sideload via **AltStore**, **SideStore**, or **Sideloadly** using your own Apple ID (or build directly with Xcode below).
 
 ## Requirements
 
