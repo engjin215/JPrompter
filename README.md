@@ -1,8 +1,8 @@
+https://github.com/user-attachments/assets/912e29ad-a868-4d0a-8f9f-66d2a719b8f2
+
 # JPrompter
 
 A native SwiftUI voice-following teleprompter for **iPhone, iPad, and macOS**, built with Apple `Speech` and `AVFoundation`.
-
-- **Promo Video (15s, 1080p with voiceover & music)**: [JPrompter-Promo-15s.mp4](JPrompter-Promo-15s.mp4)
 
 ## Features
 
