@@ -22,15 +22,16 @@ final class NotchPrompterController: ObservableObject {
         let screen = NSScreen.main ?? NSScreen.screens.first
         let notchTopPadding = Self.detectNotchInset(on: screen)
         let panelWidth = CGFloat(max(380, min(780, settings.wrappedValue.notchWidth)))
-        let panelHeight: CGFloat = notchTopPadding + 132
+        let baseHeight: CGFloat = notchTopPadding + 132
 
         let contentView = NotchOverlayView(
             title: title,
             rawScript: rawScript,
             notchTopPadding: notchTopPadding,
             settings: settings,
-            onResizeWidth: { [weak self] newWidth in
-                self?.updateFrame(width: CGFloat(newWidth), height: panelHeight)
+            onResize: { [weak self] newWidth, showPreview in
+                let targetHeight = baseHeight + (showPreview ? 140 : 0)
+                self?.updateFrame(width: CGFloat(newWidth), height: targetHeight)
             },
             onClose: { [weak self] in
                 self?.close()
@@ -39,10 +40,10 @@ final class NotchPrompterController: ObservableObject {
         )
 
         let hosting = NSHostingView(rootView: contentView)
-        hosting.frame = NSRect(x: 0, y: 0, width: panelWidth, height: panelHeight)
+        hosting.frame = NSRect(x: 0, y: 0, width: panelWidth, height: baseHeight)
 
         let panel = NSPanel(
-            contentRect: NSRect(x: 0, y: 0, width: panelWidth, height: panelHeight),
+            contentRect: NSRect(x: 0, y: 0, width: panelWidth, height: baseHeight),
             styleMask: [.borderless, .nonactivatingPanel, .fullSizeContentView],
             backing: .buffered,
             defer: false
@@ -58,7 +59,7 @@ final class NotchPrompterController: ObservableObject {
         panel.contentView = hosting
 
         self.panel = panel
-        positionAtTopCenter(panel: panel, width: panelWidth, height: panelHeight, screen: screen)
+        positionAtTopCenter(panel: panel, width: panelWidth, height: baseHeight, screen: screen)
         panel.orderFrontRegardless()
         isShowing = true
     }
@@ -104,7 +105,7 @@ private struct NotchOverlayView: View {
     let rawScript: String
     let notchTopPadding: CGFloat
     @Binding var settings: PrompterSettings
-    var onResizeWidth: (Double) -> Void
+    var onResize: (Double, Bool) -> Void
     var onClose: () -> Void
 
     @StateObject private var tracker = SpeechTracker()
@@ -113,6 +114,7 @@ private struct NotchOverlayView: View {
     @State private var trackableTokens: [ScriptToken] = []
     @State private var currentTrackIndex: Int = 0
     @State private var isHovering: Bool = false
+    @State private var showSelfPreview: Bool = true
 
     private var activeTokenID: Int? {
         guard currentTrackIndex >= 0 && currentTrackIndex < trackableTokens.count else { return nil }
@@ -199,7 +201,7 @@ private struct NotchOverlayView: View {
                                 else if settings.notchWidth < 600 { next = 660 }
                                 else { next = 420 }
                                 settings.notchWidth = next
-                                onResizeWidth(next)
+                                onResize(next, macCamera.isSessionRunning && showSelfPreview)
                             } label: {
                                 Image(systemName: "arrow.left.and.right")
                                     .font(.system(size: 10, weight: .semibold))
@@ -228,6 +230,20 @@ private struct NotchOverlayView: View {
                             }
                             .buttonStyle(.plain)
                             .help(tracker.isListening ? "Pause mic" : "Resume mic")
+                        }
+
+                        // Toggle self-preview visibility while camera session is running
+                        if macCamera.isSessionRunning {
+                            Button {
+                                showSelfPreview.toggle()
+                                onResize(settings.notchWidth, showSelfPreview)
+                            } label: {
+                                Image(systemName: showSelfPreview ? "person.crop.rectangle.fill" : "person.crop.rectangle")
+                                    .font(.system(size: 10, weight: .semibold))
+                                    .foregroundStyle(showSelfPreview ? Color.amberHighlight : .white.opacity(0.6))
+                            }
+                            .buttonStyle(.plain)
+                            .help(showSelfPreview ? "Hide self preview" : "Show self preview")
                         }
 
                         // Always-accessible One-Click Record / Stop button
@@ -325,6 +341,34 @@ private struct NotchOverlayView: View {
                     }
                 }
                 .padding(.bottom, 6)
+
+                // Mirrored live self-preview while recording (toggleable)
+                if macCamera.isSessionRunning && showSelfPreview {
+                    ZStack(alignment: .topLeading) {
+                        MacCameraPreviewView(session: macCamera.session)
+                            .frame(width: 220, height: 124)
+                            .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                            .overlay(
+                                RoundedRectangle(cornerRadius: 12, style: .continuous)
+                                    .stroke(macCamera.isRecording ? Color.red.opacity(0.85) : Color.white.opacity(0.22), lineWidth: 1.5)
+                            )
+
+                        if macCamera.isRecording {
+                            HStack(spacing: 4) {
+                                Circle().fill(Color.red).frame(width: 6, height: 6)
+                                Text("REC")
+                                    .font(.system(size: 8, weight: .bold))
+                                    .foregroundStyle(.white)
+                            }
+                            .padding(.horizontal, 6)
+                            .padding(.vertical, 3)
+                            .background(Color.black.opacity(0.55), in: Capsule())
+                            .padding(6)
+                        }
+                    }
+                    .padding(.bottom, 12)
+                    .transition(.opacity.combined(with: .scale(scale: 0.95)))
+                }
             }
 
             // Toast / Error pill inside bottom edge of notch overlay
@@ -387,6 +431,9 @@ private struct NotchOverlayView: View {
             withAnimation(.easeInOut(duration: 0.15)) {
                 isHovering = hovering
             }
+        }
+        .onChange(of: macCamera.isSessionRunning) { _, running in
+            onResize(settings.notchWidth, running && showSelfPreview)
         }
         .onAppear {
             let parsed = ScriptParser.parse(rawScript)

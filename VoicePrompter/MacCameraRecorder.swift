@@ -2,6 +2,7 @@
 import AppKit
 import AVFoundation
 import Foundation
+import SwiftUI
 
 /// Single-session macOS camera + microphone recorder for Notch Mode.
 /// Streams the exact same microphone audio buffers to SpeechTracker so recording
@@ -238,6 +239,37 @@ extension MacCameraRecorder: AVCaptureFileOutputRecordingDelegate {
             } else {
                 self.lastSavedURL = outputFileURL
                 self.showToast("Saved to Movies/JPrompter")
+            }
+        }
+    }
+}
+
+/// Mirrored live camera preview view for macOS Notch Mode so you can check framing while recording.
+struct MacCameraPreviewView: NSViewRepresentable {
+    let session: AVCaptureSession
+
+    func makeNSView(context: Context) -> NSView {
+        let view = NSView()
+        view.wantsLayer = true
+        let previewLayer = AVCaptureVideoPreviewLayer(session: session)
+        previewLayer.videoGravity = .resizeAspectFill
+        previewLayer.autoresizingMask = [.layerWidthSizable, .layerHeightSizable]
+        previewLayer.frame = view.bounds
+        // Mirror horizontally so it feels like looking into a mirror
+        if let connection = previewLayer.connection, connection.isVideoMirroringSupported {
+            connection.automaticallyAdjustsVideoMirroring = false
+            connection.isVideoMirrored = true
+        }
+        view.layer = previewLayer
+        return view
+    }
+
+    func updateNSView(_ nsView: NSView, context: Context) {
+        if let previewLayer = nsView.layer as? AVCaptureVideoPreviewLayer {
+            previewLayer.frame = nsView.bounds
+            if let connection = previewLayer.connection, connection.isVideoMirroringSupported {
+                connection.automaticallyAdjustsVideoMirroring = false
+                connection.isVideoMirrored = true
             }
         }
     }
