@@ -2,6 +2,8 @@
 
 A native SwiftUI voice-following teleprompter for **iPhone, iPad, and macOS**, built with Apple `Speech` and `AVFoundation`.
 
+- **Promo Video (15s, 1080p with voiceover & music)**: [JPrompter-Promo-15s.mp4](JPrompter-Promo-15s.mp4)
+
 ## Features
 
 - **Real-time Voice Following**: Automatically highlights and scrolls along as you speak using Apple `SFSpeechRecognizer` + a forward-biased fuzzy `WordAligner` (handles pauses, skipped words, and phrasing variations).
