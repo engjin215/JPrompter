@@ -1,5 +1,6 @@
-# Xcode / Swift
-.build/
+# Build artifacts
+releases/
+.build*/
 DerivedData/
 *.xcuserstate
 xcuserdata/
